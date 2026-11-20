@@ -1,0 +1,13 @@
+/.project-git/
+/transcriptformer/
+/data/
+/results/
+/transcriptformer_results/
+/archive/originals/
+/ScanpyBaseline_2.ipynb
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.h5ad
+*.lock
