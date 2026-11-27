@@ -1,0 +1,3 @@
+gse	sample_id	species	condition	condition_original	n_cells	n_features	count_dtype	source_file	hto_calls_file	h5ad_file	n_control	n_stimulated	n_unassigned
+GSE242117	GSM7749220	Mus musculus	mixed	pooled; see cell metadata	24061	55487	int32	GSE242117/GSM7749220_run3_matrix.mtx.gz	hashtag_counts/GSE242117/GSM7749220_hto_calls.tsv.gz	libraries/GSE242117_GSM7749220.h5ad	4559	5414	14088
+GSE242117	GSM7749221	Mus musculus	mixed	pooled; see cell metadata	13995	55487	int32	GSE242117/GSM7749221_run2_matrix.mtx.gz	hashtag_counts/GSE242117/GSM7749221_hto_calls.tsv.gz	libraries/GSE242117_GSM7749221.h5ad	3005	7571	3419

@@ -1,9 +1,10 @@
 """Paths and cohort definitions for the local cross-species workflow."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-RESULTS = ROOT / "transcriptformer_results"
+DATA = Path(os.environ.get("COHORT_DATA_DIR", ROOT / "data")).expanduser().resolve()
+RESULTS = Path(os.environ.get("COHORT_RESULTS_DIR", ROOT / "transcriptformer_results")).expanduser().resolve()
 BASE = RESULTS / "baseline"
 INPUTS = BASE / "transcriptformer_inputs"
 MASTER = INPUTS / "development_harmonized.h5ad"

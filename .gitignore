@@ -11,3 +11,8 @@ __pycache__/
 *.pyc
 *.h5ad
 *.lock
+
+/logs/
+/notebooks/logs/
+/outputs/figures/
+/outputs/reports/

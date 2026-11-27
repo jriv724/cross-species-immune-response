@@ -1,0 +1,2 @@
+gse	sample_id	species	condition	condition_original	n_cells	n_features	count_dtype	source_file	h5ad_file	n_control	n_stimulated	n_unassigned
+GSE327907	GSE327907_author_object	Homo sapiens	mixed	see cell metadata	153443	43942	int32	GSE327907/GSE327907_seurat_v5_object.rds	libraries/GSE327907_author_object.h5ad	24314	129129	0

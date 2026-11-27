@@ -1,0 +1,9 @@
+gse	sample_id	species	condition	condition_original	source_file	n_cells	n_features	count_dtype	h5ad_file
+GSE218199	GSM6736385	Homo sapiens	control	Mock	GSE218199/GSM6736385_1_human_S_PBL_filtered_feature_bc_matrix.h5	3753	36380	float32	libraries/GSE218199_GSM6736385.h5ad
+GSE218199	GSM6736386	Homo sapiens	stimulated	HSV-1	GSE218199/GSM6736386_1_hito_filtered_feature_bc_matrix.h5	1298	36380	float32	libraries/GSE218199_GSM6736386.h5ad
+GSE218199	GSM6736387	Homo sapiens	stimulated	SeV	GSE218199/GSM6736387_6_HS_SeV_filtered_feature_bc_matrix.h5	1671	36380	float32	libraries/GSE218199_GSM6736387.h5ad
+GSE218199	GSM6736388	Homo sapiens	stimulated	LPS	GSE218199/GSM6736388_2_201013_Dr_Sato_HS_LPS_filtered_feature_bc_matrix.h5	3910	36380	float32	libraries/GSE218199_GSM6736388.h5ad
+GSE218199	GSM6736393	Macaca mulatta	control	Mock	GSE218199/GSM6736393_3_akagezaru_191004_1120_PBL_filtered_feature_bc_matrix.h5	5660	30839	float32	libraries/GSE218199_GSM6736393.h5ad
+GSE218199	GSM6736394	Macaca mulatta	stimulated	HSV-1	GSE218199/GSM6736394_2_akage_filtered_feature_bc_matrix.h5	1180	30839	float32	libraries/GSE218199_GSM6736394.h5ad
+GSE218199	GSM6736395	Macaca mulatta	stimulated	SeV	GSE218199/GSM6736395_8_MM_SeV_filtered_feature_bc_matrix.h5	2086	30839	float32	libraries/GSE218199_GSM6736395.h5ad
+GSE218199	GSM6736396	Macaca mulatta	stimulated	LPS	GSE218199/GSM6736396_4_200408_Dr_Sato_MM_LPS_filtered_feature_bc_matrix.h5	4866	30839	float32	libraries/GSE218199_GSM6736396.h5ad

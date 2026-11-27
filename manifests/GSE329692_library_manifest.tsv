@@ -1,0 +1,3 @@
+gse	sample_id	species	condition	condition_original	n_cells	n_features	count_dtype	source_file	h5ad_file	n_control	n_stimulated	n_unassigned	n_rna_totals_match_seurat
+GSE329692	GSM9709343	Macaca mulatta	mixed	pooled; see cell metadata	28074	40306	int32	GSE329692/GSE329692_r22016_raw_feature_bc_matrix.h5	libraries/GSE329692_GSM9709343.h5ad	7942	20132	0	28074
+GSE329692	GSM9709345	Macaca mulatta	mixed	pooled; see cell metadata	21200	40328	int32	GSE329692/GSE329692_rh2808_raw_feature_bc_matrix.h5	libraries/GSE329692_GSM9709345.h5ad	7053	14147	0	21200

@@ -2,7 +2,7 @@
 # Download the mouse circulating immune-cell subset and its source metadata.
 set -euo pipefail
 
-destination="${1:-$HOME/Desktop/dev/data/GSE132642}"
+destination="${1:-${COHORT_DATA_DIR:-data}/GSE132642}"
 geo="https://ftp.ncbi.nlm.nih.gov/geo"
 plos="https://journals.plos.org/plosbiology/article/file?type=supplementary&id=info:doi/10.1371/journal.pbio.3000528"
 mkdir -p "$destination"
@@ -66,5 +66,8 @@ download "$plos.s043" "GSE132642_S31_saline_annotations.csv" annotations
 download "$plos.s044" "GSE132642_S32_LPS_annotations.csv" annotations
 download "$geo/series/GSE132nnn/GSE132642/soft/GSE132642_family.soft.gz" \
     "GSE132642_family.soft.gz" gzip
+
+gzip -dc "$destination/GSE132642_family.soft.gz" > "$destination/GSE132642_family.soft.tmp"
+mv -f "$destination/GSE132642_family.soft.tmp" "$destination/GSE132642_family.soft"
 
 printf '\nReady: %s\n' "$destination"

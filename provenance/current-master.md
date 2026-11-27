@@ -1,6 +1,6 @@
 # Local verification on 2026-11-20
 
-The local project work tree is `/Users/joshua/Desktop/dev`. The upstream checkout at `transcriptformer/` was at commit `c943a89a4de9511a8ab1010715bf1cfa8827cc99`. Raw GEO folders live under `data/`. Staged libraries, local reference tables, the master, and checkpoints live under `transcriptformer_results/`.
+The local project work tree is `~/Desktop/dev`. The upstream checkout at `transcriptformer/` was at commit `c943a89a4de9511a8ab1010715bf1cfa8827cc99`. Raw GEO folders live under `data/`. Staged libraries, local reference tables, the master, and checkpoints live under `transcriptformer_results/`.
 
 ## Master and reporting
 
