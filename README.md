@@ -116,3 +116,17 @@ conda run -n transcriptformer python -m unittest discover -s tests -v
 ```
 
 See the [handoff checks](provenance/handoff-verification.md) for the fixture coverage and full-data steps.
+
+## Quick start for GEO downloads (Linux or WSL)
+Use Python 3.11, Bash, curl, and gzip. On Windows, run these commands
+in WSL Ubuntu from the repository root.
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install "scanpy==1.11.2" "anndata==0.11.4" "h5py==3.14.0"   "numpy==2.2.6" "pandas==2.2.2" openpyxl jupyterlab
+bash scripts/download_GSE132642.sh "$PWD/data/GSE132642"
+```
+
+The example downloads GSE132642 into `data/GSE132642/`. For all eight
+studies, follow the GEO acquisition commands in this README.
