@@ -99,15 +99,15 @@ Completed `*_embeddings.h5ad` shards are published atomically and reused on resu
 python render_transcriptformer_qc.py --project "$project"
 ```
 
-The standalone renderer reads the master metadata, `run_config.json`, completed `*_embeddings.h5ad` files, and optional `qc_shards.tsv` from the scale workflow. It reads the shard files from `$project/transcriptformer_results/transcriptformer/tf_exemplar_scale_112426/` and snapshots the list of completed shards before rendering. It leaves the live run untouched and writes the approved card to `$project/transcriptformer_results/transcriptformer/qc_snapshot/qc_progress.png`. Use `--output-dir /path/to/snapshots` to write the PNG elsewhere outside the live run directory. The renderer needs the Python plotting and H5AD dependencies and can run while inference is active.
+The standalone renderer reads the master metadata, `run_config.json`, and completed `*_embeddings.h5ad` files from the scale workflow. It snapshots the files in `$project/transcriptformer_results/transcriptformer/tf_exemplar_scale_112426/` and orders them by modification time, using the shard name to break ties. It writes the card to `$project/transcriptformer_results/transcriptformer/qc_snapshot/qc_progress.png`. Use `--output-dir /path/to/snapshots` to write the PNG elsewhere outside the live run directory. The renderer needs the Python plotting and H5AD dependencies and can run while inference is active.
 
 To run the renderer through Conda and open the PNG in VS Code when available, use `TF_PROJECT="$project" ./print_qc.sh`. Set `TF_QC_OUTPUT_DIR` for a different destination, `TF_CONDA_ENV` for a different environment name, or `QC_OPEN=0` to render without opening an editor.
 
-## Local review assets
+## Review figures and report
 
-The review copy carries plots in `outputs/figures/` and the existing report PDF in `outputs/reports/`. The [asset manifest](outputs/manifest.tsv) records source paths, dates, and coverage. The project card shows the seven-study staging cohort and lists GSE202186 as a holdout. The cohort overview and mapping QC predate the addition of both GSE132642 and GSE202186. The report reflects the eight-study master and tabulates the assigned-condition population. The inference PNG is a read-only TF-Exemplar progress snapshot. The Scanpy notebook displays its own source-matched UMAP.
+The [asset manifest](outputs/manifest.tsv) records source paths, dates, and coverage. The project card shows the seven-study staging cohort and lists GSE202186 as a holdout. The cohort overview and mapping QC predate the addition of both GSE132642 and GSE202186. The [cohort report](outputs/reports/development_cohort_report.pdf) reflects the eight-study master and tabulates the assigned-condition population.
 
-The review assets are excluded from Git. The manifest travels with the code.
+The two Scanpy figures show the eight-study UMAP by [species and condition](outputs/figures/ScanpyCondition.png) and by [GEO study](outputs/figures/ScanpyStudy.png). The [inference card](outputs/figures/transcriptformer_inference_qc.png) records 112,000 processed cells on November 27, 2026.
 
 ## Verification
 

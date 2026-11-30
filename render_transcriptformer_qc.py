@@ -233,7 +233,7 @@ def progress_chart(master, records, run_dir):
             ax.scatter(shard_number[keep], values[keep], color=color, marker=SPECIES_MARKERS[species], s=19, zorder=3)
 
     plot_shard_dots(axes[1, 1], recent["input_cells_per_sec"].to_numpy(dtype=float))
-    axes[1, 1].set(title="Inference throughput", xlabel="Completed shard", ylabel="Input cells / second")
+    axes[1, 1].set(title="Inference throughput", xlabel="Shard completion order", ylabel="Input cells / second")
     species_keys = [
         Line2D([], [], marker=SPECIES_MARKERS[species], linestyle="none", color=SPECIES_COLORS[species], label=name.title())
         for species, name in SPECIES.items()
@@ -247,7 +247,7 @@ def progress_chart(master, records, run_dir):
             pd.to_numeric(recent[f"{key}_p{p}"], errors="coerce").to_numpy(dtype=float)
             for p in ("05", "50", "95")
         ]
-        ax.set(title=title, xlabel="Completed shard", ylabel="Median and 5–95% range")
+        ax.set(title=title, xlabel="Shard completion order", ylabel="Median and 5–95% range")
         if np.isfinite(median).any():
             ax.fill_between(shard_number, low, high, color="#C2CDD0", alpha=.42)
             plot_shard_dots(ax, median)
@@ -294,13 +294,7 @@ def render_snapshot(project, output_dir=None):
     # Completed shards appear atomically. Capture their names before reading any data.
     suffix = "_embeddings.h5ad"
     saved = {path.name.removesuffix(suffix): path for path in live.glob(f"*{suffix}")}
-    prior_table = live / "qc_shards.tsv"
-    prior_order = (
-        pd.read_csv(prior_table, sep="\t", usecols=["shard"], dtype=str)["shard"].tolist()
-        if prior_table.is_file() else []
-    )
-    order = [stem for stem in prior_order if stem in saved]
-    order.extend(sorted(saved.keys() - set(order), key=lambda stem: (saved[stem].stat().st_mtime_ns, stem)))
+    order = sorted(saved, key=lambda stem: (saved[stem].stat().st_mtime_ns, stem))
 
     with pd.option_context("future.infer_string", False):
         master = read_master_metadata(source)
